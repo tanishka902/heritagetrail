@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🕉️ Indian Heritage Explorer</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#monuments">Monuments</a>
+            <a href="#tours">Virtual Tours</a>
+            <a href="#discussions">Discussions</a>
+            <span id="userDisplay" class="user-display" style="display:none;"></span>
+            <button id="logoutBtn" class="btn-logout" style="display:none;">Logout</button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover the Rich Heritage of India</h1>
+            <p>Explore monuments, culture, and history through interactive virtual tours</p>
+            <button class="btn-primary" onclick="scrollToSection('monuments')">Start Exploring</button>
+        </div>
+    </section>
+
+    <section id="monuments" class="monuments-section">
+        <h2>Famous Monuments</h2>
+        <div id="monumentsGrid" class="monuments-grid"></div>
+    </section>
+
+    <section id="tours" class="tours-section">
+        <h2>Virtual Tours</h2>
+        <div id="toursContainer" class="tours-container"></div>
+    </section>
+
+    <section id="discussions" class="discussions-section">
+        <h2>Cultural Discussions</h2>
+        <div id="discussionsContainer" class="discussions-container">
+            <div class="discussion-form">
+                <textarea id="discussionInput" placeholder="Share your thoughts about Indian culture..."></textarea>
+                <button onclick="postDiscussion()" class="btn-primary">Post</button>
+            </div>
+            <div id="discussionsList" class="discussions-list"></div>
+        </div>
+    </section>
+
+
+
+    <div id="adminPanel" class="admin-panel" style="display:none;">
+        <h3>Admin Panel</h3>
+        <div class="admin-controls">
+            <button onclick="showAddMonument()" class="btn-secondary">Add Monument</button>
+            <button onclick="showAddTour()" class="btn-secondary">Add Tour</button>
+            <button onclick="manageUsers()" class="btn-secondary">Manage Users</button>
+        </div>
+    </div>
+
+    <div id="creatorPanel" class="creator-panel" style="display:none;">
+        <h3>Content Creator Panel</h3>
+        <div class="creator-controls">
+            <button onclick="showAddMonument()" class="btn-secondary">Create Monument Content</button>
+            <button onclick="showAddTour()" class="btn-secondary">Create Virtual Tour</button>
+        </div>
+    </div>
+
+    <div id="addMonumentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Monument</h2>
+            <input type="text" id="monumentName" placeholder="Monument Name" class="input-field">
+            <input type="text" id="monumentLocation" placeholder="Location" class="input-field">
+            <textarea id="monumentDescription" placeholder="Description" class="input-field"></textarea>
+            <input type="text" id="monumentImage" placeholder="Image URL" class="input-field">
+            <button onclick="addMonument()" class="btn-primary">Add Monument</button>
+        </div>
+    </div>
+
+    <div id="addTourModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Virtual Tour</h2>
+            <input type="text" id="tourTitle" placeholder="Tour Title" class="input-field">
+            <textarea id="tourDescription" placeholder="Tour Description" class="input-field"></textarea>
+            <input type="text" id="tourGuide" placeholder="Guide Name" class="input-field">
+            <button onclick="addTour()" class="btn-primary">Create Tour</button>
+        </div>
+    </div>
+
+    <div id="tourModal" class="modal">
+        <div class="modal-content tour-modal-content">
+            <span class="close">&times;</span>
+            <div id="tourContent"></div>
+            <div id="tourChat" class="tour-chat">
+                <h4>Ask the Guide</h4>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask a question...">
+                    <button onclick="sendChatMessage()" class="btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

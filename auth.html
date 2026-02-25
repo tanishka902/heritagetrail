@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Explorer - Authentication</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="logo">🕉️ Indian Heritage Explorer</div>
+            
+            <div id="signInForm" class="form-container">
+                <h2>Sign In</h2>
+                <form onsubmit="signIn(event)">
+                    <input type="text" id="signInUsername" placeholder="Username" required>
+                    <div class="password-field">
+                        <input type="password" id="signInPassword" placeholder="Password" required>
+                        <span class="toggle-password" onclick="togglePassword('signInPassword')">👁️</span>
+                    </div>
+                    <select id="signInRole" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="enthusiast">Cultural Enthusiast</option>
+                        <option value="creator">Content Creator</option>
+                        <option value="guide">Tour Guide</option>
+                    </select>
+                    <button type="submit" class="btn-auth">Sign In</button>
+                </form>
+                <p class="toggle-text">Don't have an account? <span onclick="toggleForm()">Sign Up</span></p>
+            </div>
+
+            <div id="signUpForm" class="form-container" style="display:none;">
+                <h2>Sign Up</h2>
+                <form onsubmit="signUp(event)">
+                    <input type="text" id="signUpUsername" placeholder="Username" required minlength="3">
+                    <input type="email" id="signUpEmail" placeholder="Email" required>
+                    <div class="password-field">
+                        <input type="password" id="signUpPassword" placeholder="Password" required minlength="6">
+                        <span class="toggle-password" onclick="togglePassword('signUpPassword')">👁️</span>
+                    </div>
+                    <div class="password-field">
+                        <input type="password" id="signUpConfirmPassword" placeholder="Confirm Password" required minlength="6">
+                        <span class="toggle-password" onclick="togglePassword('signUpConfirmPassword')">👁️</span>
+                    </div>
+                    <select id="signUpRole" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="enthusiast">Cultural Enthusiast</option>
+                        <option value="creator">Content Creator</option>
+                        <option value="guide">Tour Guide</option>
+                    </select>
+                    <button type="submit" class="btn-auth">Sign Up</button>
+                </form>
+                <p class="toggle-text">Already have an account? <span onclick="toggleForm()">Sign In</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
